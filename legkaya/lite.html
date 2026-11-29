@@ -278,26 +278,41 @@ html,body{margin:0;background:#ECEDEF}
 @media (prefers-reduced-motion:reduce){#hint svg{animation:none}#hint path{animation:none;stroke-dashoffset:0;opacity:1}}
 /* 28.11 Владимир «норм делай»: служебный таймкод скрыт на всех ширинах */
 #tc{display:none!important;position:fixed;left:20px;bottom:18px;font:500 13px -apple-system,'Helvetica Neue',Arial,sans-serif;color:#9A9A9A;font-variant-numeric:tabular-nums;z-index:9}
-</style><style>/* 29.11 блок «Как мы работаем» — ролик ЖФ v48 */
-#how{position:relative;z-index:5;margin-top:-16vh;border-radius:32px 32px 0 0;background:#F6F6F4;box-shadow:0 -12px 40px rgba(15,15,17,.12);
- font-family:Onest,-apple-system,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink,#141414)}
-#how{scroll-margin-top:72px}
-#how~#ftr{margin-top:0!important;border-radius:0;box-shadow:none}
-#how .hi{max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(16px,3vw,40px) clamp(56px,7vw,96px)}
-#how .ey{display:inline-block;padding:6px 16px;border:3px solid var(--red,#C8102E);border-radius:10px;font-size:15px;font-weight:900;letter-spacing:.08em;color:var(--red,#C8102E)}
-#how h2{margin:22px 0 14px;font-size:clamp(30px,4.2vw,56px);font-weight:700;line-height:1.06;letter-spacing:-.035em}
-#how h2 em{font-style:normal;color:var(--red,#C8102E)}
-#how p{margin:0 0 34px;max-width:720px;font-size:clamp(16px,1.5vw,20px);line-height:1.45;color:#55585F}
-#how .vw{position:relative;aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#EDEDEB;box-shadow:0 30px 70px rgba(15,15,17,.22)}
-#how video{display:block;width:100%;height:100%;object-fit:cover}
-#how .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:rgba(15,15,17,.18);cursor:pointer;transition:background .2s}
-#how .pl:hover{background:rgba(15,15,17,.06)}
-#how .pl i{display:flex;align-items:center;justify-content:center;width:clamp(68px,8vw,104px);height:clamp(68px,8vw,104px);border-radius:50%;background:var(--red,#C8102E);box-shadow:0 12px 34px rgba(200,16,46,.4)}
-#how .pl svg{width:38%;height:38%;margin-left:7%}
-#how .st{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;color:#55585F}
-#how .st b{color:var(--red,#C8102E);font-weight:800;margin-right:6px}
-#how .go{margin-top:34px;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--red,#C8102E);color:#fff;font:600 17px Onest,-apple-system,sans-serif;cursor:pointer}
-#how .go:hover{background:#A90D26}
+</style><style>/*how2:css 29.11 экран «Как мы работаем» — ролик ЖФ r6 вторым экраном*/
+#howPage{position:fixed;left:0;top:0;width:100%;height:100vh;overflow:hidden;background:#DCDFE3;z-index:3;display:none;will-change:transform;
+ font-family:Onest,Rubik,sans-serif;color:#141414;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 90px);mask-image:linear-gradient(to bottom,transparent,#000 90px)}
+#howIn{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:clip;overflow-clip-margin:200px;background:#DCDFE3;transform-origin:50% 50%;--t:0px;--b:1080px}
+#howIn .hwT{position:absolute;left:0;right:0;top:calc(var(--t) + 48px);text-align:center}
+#howIn h2{margin:0;font-size:84px;line-height:1;font-weight:700;letter-spacing:-.03em}
+#howIn .acc{position:relative;display:inline-block;color:#C8102E}
+#howIn .acc svg{position:absolute;left:-2%;width:104%;bottom:-14px;height:28px;overflow:visible}
+#howIn .acc path{fill:none;stroke:#C8102E;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:102;stroke-dashoffset:102}
+#howIn .hwC{position:absolute;left:50%;top:calc(var(--t) + 196px);height:calc(var(--b) - var(--t) - 240px);aspect-ratio:16/9;transform:translateX(-50%);
+ border-radius:32px;background:#0B0B0B;cursor:pointer;box-shadow:0 2px 0 rgba(20,20,20,.05),0 30px 80px rgba(20,20,20,.22)}
+#howIn video{display:block;width:100%;height:100%;object-fit:cover;border-radius:32px;clip-path:inset(0 round 32px);background:#0B0B0B}
+/* глаз Opus: постер светлый — тёмная подложка под кнопкой и подписью, после запуска гаснет */
+#howIn .hwC::before{content:'';position:absolute;inset:0;z-index:1;border-radius:32px;pointer-events:none;transition:opacity .2s;
+ background:radial-gradient(ellipse 30% 36% at 50% 54%,rgba(10,10,12,.5),rgba(10,10,12,.18) 70%,transparent 100%)}
+#howIn .hwC:has(.vdP.off)::before{opacity:0}
+#howIn .vdP{z-index:2;position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border:0;border-radius:50%;background:#C8102E;color:#fff;cursor:pointer;opacity:1;
+ display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(200,16,46,.45);transition:transform .2s,opacity .2s}
+#howIn .hwC:hover .vdP{transform:scale(1.06)}
+#howIn .vdP svg{width:56px;height:56px;margin-left:8px;fill:currentColor}
+#howIn .vdP.off{opacity:0;pointer-events:none}
+/* глаз Opus: белая подпись терялась на светлых плитках постера — на тёмной плашке */
+#howIn .vdL{position:absolute;left:50%;top:100%;margin-top:16px;transform:translateX(-50%);white-space:nowrap;font:600 22px/1 Onest,Rubik,sans-serif;letter-spacing:.02em;color:#fff;
+ padding:9px 18px;border-radius:999px;background:rgba(12,12,14,.72);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+/* вертикальный экран: сцена вписана по ширине (K≈0,2) — плеер на всю ширину, заголовок над ним крупнее, кнопка и подпись крупнее */
+@media (orientation:portrait){
+ #howIn .hwT{top:-170px}
+ #howIn h2{font-size:150px}
+ #howIn .acc svg{bottom:-24px;height:44px}
+ #howIn .acc path{stroke-width:8}
+ #howIn .hwC{top:40px;height:auto;width:1840px}
+ #howIn .vdP{width:280px;height:280px;margin:-140px 0 0 -140px}
+ #howIn .vdP svg{width:120px;height:120px;margin-left:16px}
+ #howIn .vdL{font-size:62px;margin-top:30px;padding:22px 46px}
+}
 </style>
 </head>
 <body>
@@ -307,17 +322,6 @@ html,body{margin:0;background:#ECEDEF}
  <a class="cta" href="#contacts" data-go="contacts"><span>Связаться<i>&nbsp;с&nbsp;нами</i></span><svg viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 <div id="track"><div id="pin"><div id="wrap"><iframe id="fH" title="ролик, часть 1"></iframe><iframe id="fT" title="ролик, часть 2"></iframe></div><button id="askB" type="button" data-ask tabindex="-1">Задайте нам вопрос<svg viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
-<!--how:start--><section id="how" aria-labelledby="howH"><div class="hi">
- <span class="ey">КАК МЫ РАБОТАЕМ</span>
- <h2 id="howH">Весь процесс — <em>за одну минуту</em></h2>
- <p>От выбора ниши до графика заявок: так мы делаем экспертные ролики для агентства недвижимости — запросы клиентов, ваш сайт, монтаж, публикации на месяц вперёд.</p>
- <div class="vw"><video id="howV" preload="none" playsinline poster="media/zhf-rolik.jpg" src="media/zhf-rolik.mp4"></video>
-  <button class="pl" id="howP" type="button" aria-label="Смотреть ролик"><i><svg viewBox="0 0 16 16"><path d="M3 1.8v12.4L14 8z" fill="#fff"/></svg></i></button></div>
- <ul class="st"><li><b>01</b>ниша</li><li><b>02</b>запросы клиентов</li><li><b>03</b>ваш сайт</li><li><b>04</b>монтаж</li><li><b>05</b>стена роликов</li><li><b>06</b>календарь и рост</li></ul>
- <button class="go" type="button" data-ask>Обсудить проект<svg viewBox="0 0 16 16" width="15" height="15"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-</div></section>
-<script>{const v=document.getElementById('howV'),b=document.getElementById('howP');
- b.addEventListener('click',()=>{b.remove();v.controls=true;v.play().catch(()=>{})});v.addEventListener('play',()=>{v.controls=true;if(b.isConnected)b.remove()})}</script><!--how:end-->
 <footer id="ftr">
  <div class="fi">
   <div class="fb"><a class="lg" href="../site-main/index.html">m<b>AI</b>nmodeL</a>
@@ -369,6 +373,7 @@ const SEG=[ // [прокрутка, vh; часть; t от; t до (время �
  // 19.11 (Владимир: «вторым экраном после первого — экран брифа: что мы берём у клиента, анимировать таблицей»): блок «ШАГ №1 · Бриф» —
  // сцена 3.30 уезжает вверх, бриф въезжает (100 vh), стоит 110 vh: строки таблицы заполняются по прокрутке (BF_R), линия под «брифа» x 100→140;
  // своего ухода нет — его толкает вверх въезд Вордстата (сцепка в wsPlace, как «реклама vs ролики» → тарифы)
+ /*how2*/[150,'H', 3.30, 3.30,0,'page',50],   // 29.11 экран «Как мы работаем» (ролик ЖФ r6)
  [210,'H', 3.30, 3.30,0,'page',110],
  [250,'H', 3.30,23.25,1,'page',50],
  [478,'H',23.25,28.60,2],[ 45,'H',28.60,30.55,2],   // 18.11: до 30.55 — начала вставки монтажа (TM), дальше перелёт 'm34'; цена «Керамика» в живом ролике (28.75–30.6) — быстро, ~4 щелчка колеса (Владимир 15.11; было ≈180 vh)
@@ -453,14 +458,14 @@ function fit(){const hh=$('hdr').offsetHeight,cv=!!window.__COVER&&innerWidth>=(
  const aT=cy+Math.max(160*K,(660-540)*K+24);$('askB').style.top=aT+'px';
  /* 16.11: подвал наезжает на сцену так, чтобы в конце прокрутки его верх стоял на 48 px под кнопкой «Задайте нам вопрос»
     (было −16vh: на низких окнах вроде 1900×940 подвал задевал кнопку, на высоких под ней оставалась пустота) */
- ($('how')||$('ftr')).style.marginTop=-Math.max(0,innerHeight-(aT+$('askB').offsetHeight+48))+'px';$('wrap').style.transform=`translate(-50%,-50%) scale(${K})`;
+ $('ftr').style.marginTop=-Math.max(0,innerHeight-(aT+$('askB').offsetHeight+48))+'px';$('wrap').style.transform=`translate(-50%,-50%) scale(${K})`;
  document.documentElement.style.setProperty('--gx',(cv?Math.min(40,Math.max(16,innerWidth*.03)):Math.max(16,(innerWidth-1920*K)/2+Math.min(40,60*K)))+'px');
  wsFit()}
 const hint=document.createElement('div');hint.id='hint';hint.innerHTML='<span>Листай</span><svg viewBox="0 0 130 160" aria-hidden="true"><path pathLength="100" d="M8 23 C 34 20, 62 21, 80 29 C 99 39, 104 80, 101 146"/><path pathLength="100" d="M76 122 C 85 130, 94 140, 101 148 C 108 139, 117 130, 126 121"/></svg>';document.body.appendChild(hint);
 const tc=document.createElement('div');tc.id='tc';document.body.appendChild(tc);
 const scrollU=()=>cl(scrollY/($('track').offsetHeight-innerHeight))*TOTAL;
 // ---------- Вордстат и тарифы — блоки обычной страницы поверх сцены (site-full, 12.11/14.11): двигаются прямо от прокрутки (1 u = 1 vh)
-const PG=(()=>{let a=0,r=[];for(const s of SEG){if(s[5]==='page')r.push({u0:a,len:s[0],part:s[1],hold:s[6]||0});a+=s[0]}return r})(),BFP=PG[0],WSP=PG[1],VDP=PG[2],CMP=CM_ON?PG[PG.length-2]:{},PRP=PG[PG.length-1];   // бриф (19.11), Вордстат, «Готовый результат», «реклама vs ролики», тарифы
+const PG=(()=>{let a=0,r=[];for(const s of SEG){if(s[5]==='page')r.push({u0:a,len:s[0],part:s[1],hold:s[6]||0});a+=s[0]}return r})(),/*how2*/HWP=ST?{}:PG[0],BFP=PG[ST?0:1],WSP=PG[ST?1:2],VDP=PG[ST?2:3],CMP=CM_ON?PG[PG.length-2]:{},PRP=PG[PG.length-1];   // бриф (19.11), Вордстат, «Готовый результат», «реклама vs ролики», тарифы
 const inPage=u=>PG.some(p=>u>p.u0&&u<p.u0+p.len);
 const BGC='<div class="bgc"><i></i><i></i><i></i></div>';
 async function wsBuild(){
@@ -497,6 +502,16 @@ const BRIEF=[
  ['География','Где работаете?','Москва — ЦАО и внутри Садового кольца'],
  ['Отзывы','Что говорят клиенты?','4,9 ★ · 62 отзыва на Яндекс Картах'],
  ['Частые вопросы','О чём спрашивают чаще всего?','«Банк не против продажи?» · «Сколько ждать сделку?»']];
+/*how2*/function howBuild(){if(ST||!HWP.u0&&HWP.u0!==0)return;
+ const sec=document.createElement('section');sec.id='howPage';
+ sec.innerHTML='<div id="howIn">'+BGC+'<div class="hwT"><h2>Как мы <span class="acc">работаем<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M1 7 C 25 3, 55 2, 99 5"/></svg></span></h2></div>'+
+  '<div class="hwC"><video id="howV" src="media/zhf-rolik-r6.mp4" poster="media/zhf-rolik-r6.jpg" preload="none" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>'+
+  '<button class="vdP" type="button" aria-label="Смотреть ролик «Как мы работаем»"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span class="vdL">Смотреть</span></button></div></div>';
+ document.body.appendChild(sec);HWP.sec=sec;HWP.ul=sec.querySelector('.acc path');
+ {const v=sec.querySelector('#howV'),b=sec.querySelector('.vdP'),u=()=>b.classList.toggle('off',!v.paused||v.currentTime>0);
+  const go=()=>{v.controls=true;v.play().catch(()=>{})};b.addEventListener('click',go);v.addEventListener('click',()=>{if(!v.controls)go()});
+  ['play','pause','seeked','ended'].forEach(e=>v.addEventListener(e,u))}
+ wsFit()}
 function bfBuild(){
  const ck='<svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const sec=document.createElement('section');sec.id='bfPage';
@@ -591,7 +606,7 @@ function prBuild(){
 const SEAM=90;
 function wsFit(){for(const p of PG)if(p.sec){const w=p.sec.firstChild;w.style.top=CY+'px';w.style.transform=`translate(-50%,-50%) scale(${K})`;
  p.hs=Math.max(innerHeight,Math.ceil(CY+540*K+SEAM));p.sec.style.height=p.hs+'px'}
- if(VDP.sec){const v=VDP.sec.firstChild;v.style.setProperty('--t',VB[0]+'px');v.style.setProperty('--b',VB[1]+'px')}
+ if(VDP.sec){const v=VDP.sec.firstChild;v.style.setProperty('--t',VB[0]+'px');v.style.setProperty('--b',VB[1]+'px')}/*how2*/if(HWP.sec){const v=HWP.sec.firstChild;v.style.setProperty('--t',VB[0]+'px');v.style.setProperty('--b',VB[1]+'px');HWP.hs=Math.max(HWP.hs,innerHeight+SEAM);HWP.sec.style.height=HWP.hs+'px'}
  /* 16.11 (Владимир: «поднять логотип, меньше свободного после сноски тарифов»): низ блока тарифов — сноска «Цены без НДС…» + 20 px + растушёвка SEAM, без пустого серого */
  {const pr=PRP,s=pr&&pr.sec,f=s&&s.querySelector('.prF');if(f){const dv=s.style.display;s.style.display='block';
   const b=f.getBoundingClientRect().bottom-s.getBoundingClientRect().top;s.style.display=dv;
@@ -738,6 +753,8 @@ function wsPlace(){const U=scrollU(),pin=$('pin');let x=0,P=null;
    if(b._m!==m){b._m=m;b.style.webkitMaskImage=b.style.maskImage=m}b.style.zIndex=6;
    dp=Math.min(0,db-H+SEAM)}   // бриф над Вордстатом, низ растворён под таблицей (тень не режется, стыка нет); сцена — под растворённым верхом брифа, не Вордстата
   else{if(b.style.zIndex){b.style.zIndex='';b._m='';b.style.webkitMaskImage=b.style.maskImage=''}if(P!==BFP&&b.style.display!=='none')b.style.display='none'}}
+ /*how2*/if(HWP.sec){const h=HWP.sec;if(P===BFP&&x<100){h.style.display='block';const dh=ds-H;h.style.transform=`translateY(${dh}px)`;bgCopy(h,dH,dh);dp=Math.min(0,dh-H+SEAM)}
+  {const v=h.querySelector('#howV');if(v&&!v.paused&&h.style.display==='none')v.pause()}}
  if(P===BFP)bfFill(BFP.rows.filter((r,i)=>x>=BF_X0+i*BF_DX).length);
  if(CMP.sec){const c=CMP.sec;if(P===PRP){c.style.display='block';const g=cmGap(),dc=Math.min(0,ds+g.ct-g.cb-Math.round(90*K)),cy=Math.max(g.cb+Math.round(45*K),ds-dc);
    /* 20.11 Ф34: на уходе к тарифам верх блока без растушёвки — через неё под шапкой проступал экран с графиком */
@@ -749,7 +766,7 @@ function wsPlace(){const U=scrollU(),pin=$('pin');let x=0,P=null;
     рисуется на входе блока, x 20→65 (заголовок от низа к середине окна); назад — стирается; на выходе нарисована целиком
     16.11 (Владимир: «линия запечатана, ничего не двигается — сделай как на следующем экране»): рисуется на стоянке блока, x 100→140
     (как ШАГ №3: ≈40 vh), блок стоит; ещё 10 vh стоит с целой линией, потом уезжает */
- if((P===BFP||P===WSP||P===VDP||P===CMP||P===PRP)&&P.ul){const k=cl((x-100)/40),u=k<.5?2*k*k:1-2*(1-k)*(1-k),o=(102*(1-u)).toFixed(2);if(P._o!==o){P._o=o;P.ul.style.strokeDashoffset=o}}
+ if((P===HWP||P===BFP||P===WSP||P===VDP||P===CMP||P===PRP)&&P.ul){const k=cl((x-100)/40),u=k<.5?2*k*k:1-2*(1-k)*(1-k),o=(102*(1-u)).toFixed(2);if(P._o!==o){P._o=o;P.ul.style.strokeDashoffset=o}}
  if(P===VDP){if(xe!==100){const v=sec.querySelector('#vdV');if(v&&!v.paused)v.pause()}if(xe<=100){vdOut(null);vdFly(xe/100,ds,dp)}else{vdFly(null);vdOut((xe-100)/100,ds,dp)}}   // вход: карточка ШАГ №4 → плеер; выход (тот же путь назад): плеер → карточка, которую сцена несёт в стену ШАГ №5
  const doc=P.part==='H'?dH:dT;bgHold(doc,dp);bgCopy(sec,doc,ds)}
 // ---------- кадр
@@ -776,9 +793,9 @@ function frame(now){
  {const P=PG[PG.length-1],x=cur-P.u0,b=$('askB');let a=0;
   if(x>=P.len)a=1;else if(x>P.len/2&&P.sec&&P.sec.style.display!=='none'){const sB=P.sec.getBoundingClientRect().bottom,r=b.getBoundingClientRect(),bb=r.bottom-(parseFloat(b.dataset.dy)||0);a=cl((bb-sB)/r.height)}
   b.dataset.dy=(1-a)*12;b.style.opacity=a;b.style.transform=`translate(-50%,${(1-a)*12}px)`;b.classList.toggle('on',a>.5);b.tabIndex=a>.5?0:-1}
- tc.textContent=inPage(target)?(target<BFP.u0+BFP.len?`экран 1 · ${SCR[0]} · обычная страница`:target<WSP.u0+WSP.len?`экран 2 · ${SCR[1]} · обычная страница`:target<VDP.u0+VDP.len?'Готовый результат · обычная страница':target<CMP.u0+CMP.len?'реклама vs ролики · обычная страница':'тарифы · обычная страница'):
+ tc.textContent=inPage(target)?(HWP.sec&&target<HWP.u0+HWP.len?'Как мы работаем · обычная страница':target<BFP.u0+BFP.len?`экран 1 · ${SCR[0]} · обычная страница`:target<WSP.u0+WSP.len?`экран 2 · ${SCR[1]} · обычная страница`:target<VDP.u0+VDP.len?'Готовый результат · обычная страница':target<CMP.u0+CMP.len?'реклама vs ролики · обычная страница':'тарифы · обычная страница'):
   `экран ${s.scr+1} · ${SCR[s.scr]} · время страницы ${s.p.toFixed(2).replace('.',',')} с · файла ${(s.t==null?F(s.p):s.t).toFixed(2).replace('.',',')} с`;
- hint.style.opacity=scrollY<40?1:0;tc.style.opacity=($('how')||$('ftr')).getBoundingClientRect().top<innerHeight?0:1;
+ hint.style.opacity=scrollY<40?1:0;tc.style.opacity=$('ftr').getBoundingClientRect().top<innerHeight?0:1;
  requestAnimationFrame(frame)}
 history.scrollRestoration='manual';
 fit();addEventListener('resize',fit);
@@ -794,7 +811,7 @@ document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>
 PT.H.f.srcdoc=PARTS.head;PT.T.f.srcdoc=PARTS.tail;
 (function wait(){const h=PT.H.f.contentWindow,t=PT.T.f.contentWindow;
  if(h&&t&&h.__ready&&t.__ready){
-  wsBuild().then(()=>{bfBuild();vdBuild();if(CM_ON)cmBuild();prBuild();
+  wsBuild().then(()=>{howBuild();bfBuild();vdBuild();if(CM_ON)cmBuild();prBuild();
    h.seek(T_INTRO-.001);t.seek(F(46));   // прогрев: хвост скрыт, но его первые видео уже создаются и грузятся
    scrollTo(0,0);window.__site=true;requestAnimationFrame(frame)})}else setTimeout(wait,30)})();
 // ---------- (копия из site-main) попап «Задайте нам вопрос»: имя, телефон, комментарий. Отправки пока нет — показываем «спасибо»
