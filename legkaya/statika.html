@@ -603,7 +603,7 @@ const BRIEF=[
 /*how2*/function howBuild(){if(!HWP.u0&&HWP.u0!==0)return;
  const sec=document.createElement('section');sec.id='howPage';
  sec.innerHTML='<div id="howIn">'+BGC+'<div class="hwT"><h2>Как мы <span class="acc">работаем<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M1 7 C 25 3, 55 2, 99 5"/></svg></span></h2></div>'+
-  '<div class="hwC"><video id="howV" src="media/zhf-rolik-r6.mp4" poster="media/zhf-rolik-r6-logo.jpg" preload="none" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>'+
+  '<div class="hwC"><video id="howV" src="media/zhf-rolik-r7.mp4" poster="media/zhf-rolik-r6-logo.jpg" preload="none" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>'+
   '<button class="vdP" type="button" aria-label="Смотреть ролик «Как мы работаем»"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span class="vdL">Смотреть</span></button></div></div>';
  document.body.appendChild(sec);HWP.sec=sec;HWP.ul=sec.querySelector('.acc path');
  {const v=sec.querySelector('#howV'),b=sec.querySelector('.vdP'),u=()=>b.classList.toggle('off',!v.paused||v.currentTime>0);
@@ -858,7 +858,7 @@ function endPin(pin,e){if(e==null){if(pin.style.height){pin.style.height='';pin.
  pin.style.top=e+'px';const h=`calc(100vh + ${-e}px)`;if(pin.style.height!==h){pin.style.height=h;pin.style.background=TN_T[TN_T.length-1][1]}}
 function wsPlace(){const U=scrollU(),pin=$('pin');let x=0,P=null;
  for(const p of PG){if(!p.sec)continue;const px=U-p.u0;if(px>0&&px<p.len){x=px;P=p}else if(p.sec.style.display!=='none')p.sec.style.display='none'}
- {const v=VDP.sec&&VDP.sec.querySelector('#vdV');if(v&&!v.paused&&P!==VDP)v.pause()}/*how2st*/{const v=HWP.sec&&HWP.sec.querySelector('#howV');if(v&&!v.paused&&P!==HWP&&!(P===BFP&&x<100))v.pause()}
+ {const v=VDP.sec&&VDP.sec.querySelector('#vdV');if(v&&!v.paused&&P!==VDP)v.pause()}/*how2:pause*/{const v=HWP.sec&&HWP.sec.querySelector('#howV');if(v&&!v.paused&&P!==HWP&&!(P===BFP&&x<100))v.pause()}
  const dH=PT.H.f.contentDocument,dT=PT.T.f.contentDocument;
  if(P!==VDP){vdFly(null);vdOut(null)}
  if(!P&&ST&&U>=PRP.u0+PRP.len){endPin(pin,-END_D);bgHold(dT,0);return}   // статика: после тарифов сцена стоит поднятой на END_D
