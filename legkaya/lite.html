@@ -465,7 +465,7 @@ const hint=document.createElement('div');hint.id='hint';hint.innerHTML='<span>Л
 const tc=document.createElement('div');tc.id='tc';document.body.appendChild(tc);
 const scrollU=()=>cl(scrollY/($('track').offsetHeight-innerHeight))*TOTAL;
 // ---------- Вордстат и тарифы — блоки обычной страницы поверх сцены (site-full, 12.11/14.11): двигаются прямо от прокрутки (1 u = 1 vh)
-const PG=(()=>{let a=0,r=[];for(const s of SEG){if(s[5]==='page')r.push({u0:a,len:s[0],part:s[1],hold:s[6]||0});a+=s[0]}return r})(),/*how2*/HWP=ST?{}:PG[0],BFP=PG[ST?0:1],WSP=PG[ST?1:2],VDP=PG[ST?2:3],CMP=CM_ON?PG[PG.length-2]:{},PRP=PG[PG.length-1];   // бриф (19.11), Вордстат, «Готовый результат», «реклама vs ролики», тарифы
+const PG=(()=>{let a=0,r=[];for(const s of SEG){if(s[5]==='page')r.push({u0:a,len:s[0],part:s[1],hold:s[6]||0});a+=s[0]}return r})(),/*how2*/HWP=PG[0],BFP=PG[1],WSP=PG[2],VDP=PG[3],CMP=CM_ON?PG[PG.length-2]:{},PRP=PG[PG.length-1];   // бриф (19.11), Вордстат, «Готовый результат», «реклама vs ролики», тарифы
 const inPage=u=>PG.some(p=>u>p.u0&&u<p.u0+p.len);
 const BGC='<div class="bgc"><i></i><i></i><i></i></div>';
 async function wsBuild(){
@@ -502,7 +502,7 @@ const BRIEF=[
  ['География','Где работаете?','Москва — ЦАО и внутри Садового кольца'],
  ['Отзывы','Что говорят клиенты?','4,9 ★ · 62 отзыва на Яндекс Картах'],
  ['Частые вопросы','О чём спрашивают чаще всего?','«Банк не против продажи?» · «Сколько ждать сделку?»']];
-/*how2*/function howBuild(){if(ST||!HWP.u0&&HWP.u0!==0)return;
+/*how2*/function howBuild(){if(!HWP.u0&&HWP.u0!==0)return;
  const sec=document.createElement('section');sec.id='howPage';
  sec.innerHTML='<div id="howIn">'+BGC+'<div class="hwT"><h2>Как мы <span class="acc">работаем<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M1 7 C 25 3, 55 2, 99 5"/></svg></span></h2></div>'+
   '<div class="hwC"><video id="howV" src="media/zhf-rolik-r6.mp4" poster="media/zhf-rolik-r6.jpg" preload="none" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video>'+
