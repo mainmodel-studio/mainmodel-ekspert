@@ -278,7 +278,28 @@ html,body{margin:0;background:#ECEDEF}
 @media (prefers-reduced-motion:reduce){#hint svg{animation:none}#hint path{animation:none;stroke-dashoffset:0;opacity:1}}
 /* 28.11 Владимир «норм делай»: служебный таймкод скрыт на всех ширинах */
 #tc{display:none!important;position:fixed;left:20px;bottom:18px;font:500 13px -apple-system,'Helvetica Neue',Arial,sans-serif;color:#9A9A9A;font-variant-numeric:tabular-nums;z-index:9}
-</style></head>
+</style><style>/* 29.11 блок «Как мы работаем» — ролик ЖФ v48 */
+#how{position:relative;z-index:5;margin-top:-16vh;border-radius:32px 32px 0 0;background:#F6F6F4;box-shadow:0 -12px 40px rgba(15,15,17,.12);
+ font-family:Onest,-apple-system,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink,#141414)}
+#how{scroll-margin-top:72px}
+#how~#ftr{margin-top:0!important;border-radius:0;box-shadow:none}
+#how .hi{max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(16px,3vw,40px) clamp(56px,7vw,96px)}
+#how .ey{display:inline-block;padding:6px 16px;border:3px solid var(--red,#C8102E);border-radius:10px;font-size:15px;font-weight:900;letter-spacing:.08em;color:var(--red,#C8102E)}
+#how h2{margin:22px 0 14px;font-size:clamp(30px,4.2vw,56px);font-weight:700;line-height:1.06;letter-spacing:-.035em}
+#how h2 em{font-style:normal;color:var(--red,#C8102E)}
+#how p{margin:0 0 34px;max-width:720px;font-size:clamp(16px,1.5vw,20px);line-height:1.45;color:#55585F}
+#how .vw{position:relative;aspect-ratio:16/9;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#EDEDEB;box-shadow:0 30px 70px rgba(15,15,17,.22)}
+#how video{display:block;width:100%;height:100%;object-fit:cover}
+#how .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:rgba(15,15,17,.18);cursor:pointer;transition:background .2s}
+#how .pl:hover{background:rgba(15,15,17,.06)}
+#how .pl i{display:flex;align-items:center;justify-content:center;width:clamp(68px,8vw,104px);height:clamp(68px,8vw,104px);border-radius:50%;background:var(--red,#C8102E);box-shadow:0 12px 34px rgba(200,16,46,.4)}
+#how .pl svg{width:38%;height:38%;margin-left:7%}
+#how .st{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;color:#55585F}
+#how .st b{color:var(--red,#C8102E);font-weight:800;margin-right:6px}
+#how .go{margin-top:34px;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--red,#C8102E);color:#fff;font:600 17px Onest,-apple-system,sans-serif;cursor:pointer}
+#how .go:hover{background:#A90D26}
+</style>
+</head>
 <body>
 <header id="hdr">
  <a class="lg" href="../site-main/index.html" aria-label="mAInmodeL — на главную">m<b>AI</b>nmodeL</a>
@@ -286,6 +307,17 @@ html,body{margin:0;background:#ECEDEF}
  <a class="cta" href="#contacts" data-go="contacts"><span>Связаться<i>&nbsp;с&nbsp;нами</i></span><svg viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
 <div id="track"><div id="pin"><div id="wrap"><iframe id="fH" title="ролик, часть 1"></iframe><iframe id="fT" title="ролик, часть 2"></iframe></div><button id="askB" type="button" data-ask tabindex="-1">Задайте нам вопрос<svg viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+<!--how:start--><section id="how" aria-labelledby="howH"><div class="hi">
+ <span class="ey">КАК МЫ РАБОТАЕМ</span>
+ <h2 id="howH">Весь процесс — <em>за одну минуту</em></h2>
+ <p>От выбора ниши до графика заявок: так мы делаем экспертные ролики для агентства недвижимости — запросы клиентов, ваш сайт, монтаж, публикации на месяц вперёд.</p>
+ <div class="vw"><video id="howV" preload="none" playsinline poster="media/zhf-rolik.jpg" src="media/zhf-rolik.mp4"></video>
+  <button class="pl" id="howP" type="button" aria-label="Смотреть ролик"><i><svg viewBox="0 0 16 16"><path d="M3 1.8v12.4L14 8z" fill="#fff"/></svg></i></button></div>
+ <ul class="st"><li><b>01</b>ниша</li><li><b>02</b>запросы клиентов</li><li><b>03</b>ваш сайт</li><li><b>04</b>монтаж</li><li><b>05</b>стена роликов</li><li><b>06</b>календарь и рост</li></ul>
+ <button class="go" type="button" data-ask>Обсудить проект<svg viewBox="0 0 16 16" width="15" height="15"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div></section>
+<script>{const v=document.getElementById('howV'),b=document.getElementById('howP');
+ b.addEventListener('click',()=>{b.remove();v.controls=true;v.play().catch(()=>{})});v.addEventListener('play',()=>{v.controls=true;if(b.isConnected)b.remove()})}</script><!--how:end-->
 <footer id="ftr">
  <div class="fi">
   <div class="fb"><a class="lg" href="../site-main/index.html">m<b>AI</b>nmodeL</a>
@@ -421,7 +453,7 @@ function fit(){const hh=$('hdr').offsetHeight,cv=!!window.__COVER&&innerWidth>=(
  const aT=cy+Math.max(160*K,(660-540)*K+24);$('askB').style.top=aT+'px';
  /* 16.11: подвал наезжает на сцену так, чтобы в конце прокрутки его верх стоял на 48 px под кнопкой «Задайте нам вопрос»
     (было −16vh: на низких окнах вроде 1900×940 подвал задевал кнопку, на высоких под ней оставалась пустота) */
- $('ftr').style.marginTop=-Math.max(0,innerHeight-(aT+$('askB').offsetHeight+48))+'px';$('wrap').style.transform=`translate(-50%,-50%) scale(${K})`;
+ ($('how')||$('ftr')).style.marginTop=-Math.max(0,innerHeight-(aT+$('askB').offsetHeight+48))+'px';$('wrap').style.transform=`translate(-50%,-50%) scale(${K})`;
  document.documentElement.style.setProperty('--gx',(cv?Math.min(40,Math.max(16,innerWidth*.03)):Math.max(16,(innerWidth-1920*K)/2+Math.min(40,60*K)))+'px');
  wsFit()}
 const hint=document.createElement('div');hint.id='hint';hint.innerHTML='<span>Листай</span><svg viewBox="0 0 130 160" aria-hidden="true"><path pathLength="100" d="M8 23 C 34 20, 62 21, 80 29 C 99 39, 104 80, 101 146"/><path pathLength="100" d="M76 122 C 85 130, 94 140, 101 148 C 108 139, 117 130, 126 121"/></svg>';document.body.appendChild(hint);
@@ -746,7 +778,7 @@ function frame(now){
   b.dataset.dy=(1-a)*12;b.style.opacity=a;b.style.transform=`translate(-50%,${(1-a)*12}px)`;b.classList.toggle('on',a>.5);b.tabIndex=a>.5?0:-1}
  tc.textContent=inPage(target)?(target<BFP.u0+BFP.len?`экран 1 · ${SCR[0]} · обычная страница`:target<WSP.u0+WSP.len?`экран 2 · ${SCR[1]} · обычная страница`:target<VDP.u0+VDP.len?'Готовый результат · обычная страница':target<CMP.u0+CMP.len?'реклама vs ролики · обычная страница':'тарифы · обычная страница'):
   `экран ${s.scr+1} · ${SCR[s.scr]} · время страницы ${s.p.toFixed(2).replace('.',',')} с · файла ${(s.t==null?F(s.p):s.t).toFixed(2).replace('.',',')} с`;
- hint.style.opacity=scrollY<40?1:0;tc.style.opacity=$('ftr').getBoundingClientRect().top<innerHeight?0:1;
+ hint.style.opacity=scrollY<40?1:0;tc.style.opacity=($('how')||$('ftr')).getBoundingClientRect().top<innerHeight?0:1;
  requestAnimationFrame(frame)}
 history.scrollRestoration='manual';
 fit();addEventListener('resize',fit);
