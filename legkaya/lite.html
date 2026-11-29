@@ -289,7 +289,10 @@ html,body{margin:0;background:#ECEDEF}
 #howIn .acc path{fill:none;stroke:#C8102E;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:102;stroke-dashoffset:102}
 #howIn .hwC{position:absolute;left:50%;top:calc(var(--t) + 196px);height:calc(var(--b) - var(--t) - 240px);aspect-ratio:16/9;transform:translateX(-50%);
  border-radius:32px;background:#0B0B0B;cursor:pointer;box-shadow:0 2px 0 rgba(20,20,20,.05),0 30px 80px rgba(20,20,20,.22)}
-#howIn video{display:block;width:100%;height:100%;object-fit:cover;border-radius:32px;clip-path:inset(0 round 32px);background:#0B0B0B}
+/* 29.11 Владимир: «края на полном экране срезаны слева и справа» — cover + скругление оставались и на весь экран; contain (рамка и так 16:9), на весь экран без скругления */
+#howV:fullscreen{object-fit:contain!important;border-radius:0!important;clip-path:none!important}
+#howV:-webkit-full-screen{object-fit:contain!important;border-radius:0!important;clip-path:none!important}
+#howIn video{display:block;width:100%;height:100%;object-fit:contain;border-radius:32px;clip-path:inset(0 round 32px);background:#0B0B0B}
 /* постер — логотип по центру (42–61 % высоты): кнопка и подпись ниже, на 75 %, чтобы не закрыть логотип и «AI-FIRST AGENCY» */
 /* глаз Opus: постер светлый — тёмная подложка под кнопкой и подписью, после запуска гаснет */
 #howIn .hwC::before{content:'';position:absolute;inset:0;z-index:1;border-radius:32px;pointer-events:none;transition:opacity .2s;
