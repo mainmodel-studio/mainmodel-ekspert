@@ -730,7 +730,7 @@ let CMG=null;function cmGap(){const k=innerWidth+'x'+innerHeight;if(CMG&&CMG.k==
  PRP.sec.style.display='block';CMG={k,cb:Math.round(r(CMP.sec,f)+f.getBoundingClientRect().height),ct:Math.round(r(PRP.sec,pk))};PRP.sec.style.display=d;return CMG}
 function wsPlace(){const U=scrollU(),pin=$('pin');let x=0,P=null;
  for(const p of PG){if(!p.sec)continue;const px=U-p.u0;if(px>0&&px<p.len){x=px;P=p}else if(p.sec.style.display!=='none')p.sec.style.display='none'}
- {const v=VDP.sec&&VDP.sec.querySelector('#vdV');if(v&&!v.paused&&P!==VDP)v.pause()}
+ {const v=VDP.sec&&VDP.sec.querySelector('#vdV');if(v&&!v.paused&&P!==VDP)v.pause()}/*how2:pause*/{const v=HWP.sec&&HWP.sec.querySelector('#howV');if(v&&!v.paused&&P!==HWP&&!(P===BFP&&x<100))v.pause()}
  const dH=PT.H.f.contentDocument,dT=PT.T.f.contentDocument;
  if(P!==VDP){vdFly(null);vdOut(null)}
  if(!P){if(pin.style.top)pin.style.top='';bgHold(dH,0);bgHold(dT,0);return}
