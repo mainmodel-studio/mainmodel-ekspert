@@ -494,10 +494,10 @@ function stS3(d){const h=d.getElementById('hSb'),em=h&&h.querySelector('.acc em'
 /* 28.11 Владимир (статика, ШАГ №3): «обводку сделаем такой же механикой, как подчёркивание заголовков» — красные рамки были outline/::before (стояли сразу),
    теперь линии SVG поверх сцены (#stOb в #stAr: окно сайта #wview режет края, рамка снаружи элемента туда не влезает); рисует ulSet тем же v, что и линию заголовка,
    по очереди: логотип → кнопка → интерьер → услуга → эксперт; назад сворачиваются. Геометрия — по рамкам элементов на кадре 30.55: снаружи o=+7 (как outline 4 px с отступом 5), интерьер — внутри (−8). */
-const STOB=[['tLogo',7,8],['tBtn',7,0],['hero',-8,0],['tSvc',7,0],['sMP',7,0]];
+const STOB=[['tLogo',3,8],['tBtn',3,0],['hero',6,0],['tSvc',-2,0],['sMP',7,0]];
 function stObPos(d){const o=d.getElementById('stOb'),sg=d.getElementById('stage');if(!o||!sg)return;const S=sg.getBoundingClientRect(),sc=S.width/1920||1;
  o.querySelectorAll('rect').forEach((q,i)=>{const [id,off,r0]=STOB[i],e=d.getElementById(id);if(!e||!e.offsetWidth)return;const b=e.getBoundingClientRect(),k=b.width/sc/e.offsetWidth,
-  g=off*k,x=(b.left-S.left)/sc-g,y=(b.top-S.top)/sc-g,w=b.width/sc+2*g,h=b.height/sc+2*g,r=Math.min(w/2,h/2,(id==='hero'?10:Math.max(r0,parseFloat(getComputedStyle(e).borderTopLeftRadius)||0)+7)*k);
+  g=off*k,x=(b.left-S.left)/sc-g,y=(b.top-S.top)/sc-g,w=b.width/sc+2*g,h=b.height/sc+2*g,r=Math.min(w/2,h/2,(Math.max(r0,parseFloat(getComputedStyle(e).borderTopLeftRadius)||0)+off)*k);
   q.setAttribute('x',x.toFixed(1));q.setAttribute('y',y.toFixed(1));q.setAttribute('width',w.toFixed(1));q.setAttribute('height',h.toFixed(1));q.setAttribute('rx',r.toFixed(1));q.style.strokeWidth=(4*k).toFixed(2)})}
 function stS3on(p,t){if(!p.h)return;const a=p.f.contentDocument&&p.f.contentDocument.getElementById('stAr');if(a){const on=Math.abs(t-30.55)<.01;a.style.display=on?'block':'none';if(on)stObPos(p.f.contentDocument)}}
 function drive(p,t,key,pre){const w=p.f.contentWindow;
