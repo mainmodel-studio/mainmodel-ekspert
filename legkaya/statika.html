@@ -585,11 +585,11 @@ async function wsBuild(){
   const wn=sec.querySelector('#wsHost').shadowRoot.querySelector('#win'),a=sec.firstChild.getBoundingClientRect(),r=wn.getBoundingClientRect();
   WSP.win=wn;WSP.wt=(r.top-a.top)/K;WSP.wb=(r.bottom-a.top)/K;sec.style.display=dv}
  wsFit()}
-// 21.11 Ф42 Владимир: Start 50 000 / 10 роликов, Pro 70 000 / 15 роликов, Premium 140 000 без «Посты и сторис…» и «Ролик с вашим сайтом»
+// 21.11 Ф42 Владимир: Start 50 000 / 10 роликов, Pro 70 000 / 15 роликов, Premium 120 000 (01.12, было 140 000); 01.12 под ценой — цена за ролик (мес/кол-во роликов) без «Посты и сторис…» и «Ролик с вашим сайтом»
 const PRICES=[
- {n:'Start',d:'Чтобы начать',p:'50 000',b:'Обсудить',it:['10 роликов по 60–80 секунд','Бриф из 9 вопросов о вашем деле','Сценарий по формуле Hook → CTA','Субтитры и графика в вашем стиле','Отчёт по охватам раз в месяц']},
- {n:'Pro',d:'Регулярный поток заявок',p:'70 000',b:'Выбрать Pro',top:1,it:['15 роликов: выходят через день','Темы из топа запросов Вордстата','Цифровой двойник: снимаем без вас','Real SFX озвучка в каждом ролике','Разбор результатов 2 раза в месяц']},
- {n:'Premium',d:'Отдел контента под ключ',p:'140 000',red:1,b:'Обсудить',it:['30 роликов: новый каждый день','Всё, что входит в Pro','Личный продюсер проекта','Аналитика 4 раза в месяц']}];
+ {n:'Start',d:'Чтобы начать',p:'50 000',u:'5 000',b:'Обсудить',it:['10 роликов по 60–80 секунд','Бриф из 9 вопросов о вашем деле','Сценарий по формуле Hook → CTA','Субтитры и графика в вашем стиле','Отчёт по охватам раз в месяц']},
+ {n:'Pro',d:'Регулярный поток заявок',p:'70 000',u:'≈4 670',b:'Выбрать Pro',top:1,it:['15 роликов: выходят через день','Темы из топа запросов Вордстата','Цифровой двойник: снимаем без вас','Real SFX озвучка в каждом ролике','Разбор результатов 2 раза в месяц']},
+ {n:'Premium',d:'Отдел контента под ключ',p:'120 000',u:'4 000',red:1,b:'Обсудить',it:['30 роликов: новый каждый день','Всё, что входит в Pro','Личный продюсер проекта','Аналитика 4 раза в месяц']}];
 /* 19.11 «ШАГ №1 · Бриф»: таблица брифа клиента — колонки нашего клиент-брифа (tools/docs/client-brief.md: команда и регалии — credentials,
    цифры — facts, услуги и цены — services, УТП — usp, акции — offers, ЦА, гео — geo, отзывы — reviews, вопросы — faq) на примере «Жилого фонда».
    Строка заполняется, когда прокрутка проходит её порог (BF_X0 + i·BF_DX, x блока); сам «набор» ответа — CSS-переход (класс .on) */
@@ -698,7 +698,7 @@ function prBuild(){
  sec.innerHTML='<div id="prIn">'+BGC+'<div class="prH"><div class="prK">Тарифы</div><h2>Экспертные ролики <span class="acc">под ключ<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M1 7 C 25 3, 55 2, 99 5"/></svg></span></h2>'+
   '</div><div class="prC">'+
   PRICES.map(c=>`<div class="prCard${c.top?' top':''}${c.red?' red':''}">${c.top?'<div class="prB">Выбирают чаще всего</div>':''}<div class="prN">${c.n}</div><div class="prD">${c.d}</div>`+
-   `<div class="prP">${c.p} ₽<small>/мес</small></div><ul>${c.it.map(i=>`<li>${ck}<span>${i}</span></li>`).join('')}</ul><a href="#" class="prA" data-ask>${c.b}</a></div>`).join('')+
+   `<div class="prP">${c.p} ₽<small>/мес</small><div class="prU" style="margin-top:10px;font-size:20px;font-weight:500;color:#777;letter-spacing:0">${c.u} ₽ за ролик</div></div><ul>${c.it.map(i=>`<li>${ck}<span>${i}</span></li>`).join('')}</ul><a href="#" class="prA" data-ask>${c.b}</a></div>`).join('')+
   '</div><div class="prF">Цены без НДС · первый месяц — пробный, без долгого договора</div></div>';
  document.body.appendChild(sec);PRP.sec=sec;
  PRP.ul=sec.querySelector('.acc path');   // 18.11: «под ключ» — как Вордстат и «результат», x 100→140 на стоянке
